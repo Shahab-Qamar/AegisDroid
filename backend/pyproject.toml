@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-droid"
+version = "2.0.0"
+description = "Evidence-driven Android application security assessment"
+requires-python = ">=3.13,<3.14"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "ruff>=0.17,<0.18"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aegis = ["data/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+# Preserve the tested environment; dependency upgrades are a separate change.
+[tool.uv]
+constraint-dependencies = [
+  "anthropic==2.3.0",
+  "anyio==4.15.1",
+  "bracex==3.2",
+  "dnspython==2.9.0",
+  "fastapi-cli==0.0.5",
+  "fonttools==4.67.0",
+  "frida==17.24.3",
+  "ipython==9.17.1",
+  "pyasn1==0.6.4",
+  "pydantic-settings==2.16.1",
+  "pytest==9.1.1",
+  "python-dateutil==3.0.0",
+  "rich==13.5.3",
+  "sqlalchemy==2.1.6",
+  "typer==0.23.1",
+  "typing-inspection==0.4.4",
+  "tzdata==2026.5",
+  "ujson==6.0.0",
+  "websockets==17.3"
+]
