@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+.env
+.env.*
+*.log
+.val*/
+runtime/
+
+**/*.egg-info/
+.ruff_cache/
+.mypy_cache/

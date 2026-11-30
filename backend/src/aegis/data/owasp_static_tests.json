@@ -1,0 +1,1979 @@
+{
+  "masvs_version": "2.1.0",
+  "mastg_release": "2.0.0",
+  "mobile_top10_version": "2024",
+  "reference_date": "2026-10-31",
+  "mastg_commit": "2eb0f7097e5fc702df2f043fb34079fa42956548",
+  "attribution": "OWASP MAS project; reference titles/metadata retained under upstream licenses. See https://mas.owasp.org/ and source_url for each test.",
+  "tests": [
+    {
+      "id": "MASTG-TEST-0326",
+      "title": "References to APIs Allowing Fallback to Non-Biometric Authentication",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0021"
+      ],
+      "masvs": [
+        "MASVS-AUTH-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-AUTH/MASTG-TEST-0326.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0327",
+      "title": "References to APIs for Event-Bound Biometric Authentication",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0020"
+      ],
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-AUTH/MASTG-TEST-0327.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0328",
+      "title": "References to APIs Detecting Biometric Enrollment Changes",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0022"
+      ],
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-AUTH/MASTG-TEST-0328.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0329",
+      "title": "References to APIs Enforcing Authentication without Explicit User Action",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0020"
+      ],
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-AUTH/MASTG-TEST-0329.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0330",
+      "title": "References to APIs for Keys used in Biometric Authentication with Extended Validity Duration",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0020"
+      ],
+      "masvs": [
+        "MASVS-AUTH-2",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-AUTH/MASTG-TEST-0330.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0222",
+      "title": "Position Independent Code (PIC) Not Enabled",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0045"
+      ],
+      "masvs": [
+        "MASVS-CODE-3",
+        "MASVS-CODE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0115",
+        "MASTG-TECH-0157"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0222.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0223",
+      "title": "Stack Canaries Not Enabled",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0045"
+      ],
+      "masvs": [
+        "MASVS-CODE-3",
+        "MASVS-CODE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0115",
+        "MASTG-TECH-0157"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0223.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0245",
+      "title": "References to Platform Version APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0041"
+      ],
+      "masvs": [
+        "MASVS-CODE-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0245.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0272",
+      "title": "Identify Dependencies with Known Vulnerabilities in the Android Project",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0044"
+      ],
+      "masvs": [
+        "MASVS-CODE-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0131"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0272.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0274",
+      "title": "Dependencies with Known Vulnerabilities in the App's SBOM",
+      "platform": "android",
+      "types": [
+        "static",
+        "developer"
+      ],
+      "maswe": [
+        "MASWE-0044"
+      ],
+      "masvs": [
+        "MASVS-CODE-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0130"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0274.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0337",
+      "title": "References to Object Deserialization of Untrusted Data",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0050"
+      ],
+      "masvs": [
+        "MASVS-CODE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0337.md",
+      "detector_rule_ids": [
+        "android_insecure_deserialization"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0339",
+      "title": "SQL Injection in Content Providers",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0050"
+      ],
+      "masvs": [
+        "MASVS-CODE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0339.md",
+      "detector_rule_ids": [
+        "android_insecure_content_resolver_query"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0372",
+      "title": "Implicit Intents Used for Internal App Communication",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0372.md",
+      "detector_rule_ids": [
+        "android_pending_intent_implicit",
+        "android_pending_intent_mutable"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0374",
+      "title": "References to Implicit Intents Carrying Sensitive Extras",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0374.md",
+      "detector_rule_ids": [
+        "android_pending_intent_implicit",
+        "android_pending_intent_mutable"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0392",
+      "title": "References to Enforced Updating APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0043"
+      ],
+      "masvs": [
+        "MASVS-CODE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0392.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0398",
+      "title": "References to WebViewClient URL Loading Handlers",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0035"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0398.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0399",
+      "title": "SafeBrowsing Disabled",
+      "platform": "android",
+      "types": [
+        "static",
+        "config",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0035"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CODE/MASTG-TEST-0399.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0204",
+      "title": "Insecure Random API Usage",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0012"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0204.md",
+      "detector_rule_ids": [
+        "android_insecure_random"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0205",
+      "title": "Non-random Sources Usage",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0012"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0205.md",
+      "detector_rule_ids": [
+        "android_insecure_random"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0208",
+      "title": "Insufficient Key Sizes",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0013"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0208.md",
+      "detector_rule_ids": [
+        "android_weak_rsa_keygen"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0212",
+      "title": "Use of Hardcoded Cryptographic Keys in Code",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0003"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-2",
+        "MASVS-STORAGE-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0212.md",
+      "detector_rule_ids": [
+        "android_encryption_key_hardcoded"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0221",
+      "title": "Broken Symmetric Encryption Algorithms",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0007"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-1",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0221.md",
+      "detector_rule_ids": [
+        "android_weak_cipher_des",
+        "android_weak_cipher_ecb"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0232",
+      "title": "Broken Symmetric Encryption Modes",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0007"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-1",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0232.md",
+      "detector_rule_ids": [
+        "android_weak_cipher_des",
+        "android_weak_cipher_ecb"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0307",
+      "title": "References to Asymmetric Key Pairs Used For Multiple Purposes",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0007"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-1",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0307.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0312",
+      "title": "References to Explicit Security Provider in Cryptographic APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0007"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-1",
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-CRYPTO/MASTG-TEST-0312.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0217",
+      "title": "Insecure TLS Protocols Explicitly Allowed in Code",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0217.md",
+      "detector_rule_ids": [
+        "android_ssl_no_verify",
+        "android_allow_all_hostname"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0233",
+      "title": "Hardcoded HTTP URLs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0019"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0233.md",
+      "detector_rule_ids": [
+        "android_http_connection"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0234",
+      "title": "Missing Implementation of Server Hostname Verification with SSLSockets",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0234.md",
+      "detector_rule_ids": [
+        "android_ssl_no_verify",
+        "android_allow_all_hostname"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0235",
+      "title": "Android App Configurations Allowing Cleartext Traffic",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0026"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150",
+        "MASTG-TECH-0151"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0235.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0242",
+      "title": "Missing Certificate Pinning in Network Security Configuration",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0028"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0022",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150",
+        "MASTG-TECH-0151"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0242.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0243",
+      "title": "Expired Certificate Pins in the Network Security Configuration",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0028"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0022",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150",
+        "MASTG-TECH-0151"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0243.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0282",
+      "title": "Unsafe Custom Trust Evaluation",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0282.md",
+      "detector_rule_ids": [
+        "android_trust_all_certs",
+        "android_webview_ignore_ssl"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0283",
+      "title": "Incorrect Implementation of Server Hostname Verification",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0283.md",
+      "detector_rule_ids": [
+        "android_trust_all_certs",
+        "android_webview_ignore_ssl"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0284",
+      "title": "Incorrect SSL Error Handling in WebViews",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0284.md",
+      "detector_rule_ids": [
+        "android_trust_all_certs",
+        "android_webview_ignore_ssl"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0285",
+      "title": "Outdated Android Version Allowing Trust in User-Provided CAs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0285.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0286",
+      "title": "Network Security Configuration Allowing Trust in User-Provided CAs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150",
+        "MASTG-TECH-0151"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0286.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0295",
+      "title": "GMS Security Provider Not Updated",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0027"
+      ],
+      "masvs": [
+        "MASVS-NETWORK-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-NETWORK/MASTG-TEST-0295.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0250",
+      "title": "References to Content Provider Access in WebViews",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0034"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0250.md",
+      "detector_rule_ids": [
+        "android_webview_file_access",
+        "android_webview_file_access_from_file_urls"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0252",
+      "title": "References to Local File Access in WebViews",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0034"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0252.md",
+      "detector_rule_ids": [
+        "android_webview_file_access",
+        "android_webview_file_access_from_file_urls"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0258",
+      "title": "References to Keyboard Caching Attributes in UI Elements",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0036"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-3",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0007",
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0258.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0291",
+      "title": "References to Screen Capturing Prevention APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0038"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-3",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0291.md",
+      "detector_rule_ids": [
+        "android_no_screenshot_prevention"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0315",
+      "title": "Sensitive Data Exposed via Notifications",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0037"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-3",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0126",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0315.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0316",
+      "title": "App Exposing User Authentication Data in Text Input Fields",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0036",
+        "MASWE-0040"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-3",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0316.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0334",
+      "title": "Native Code Exposed Through WebViews",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0034"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-2",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0334.md",
+      "detector_rule_ids": [
+        "android_webview_javascript_interface"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0340",
+      "title": "References to Overlay Attack Protections",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0036"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-3",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0126",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0340.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0355",
+      "title": "References to Unauthorized Database Access through Content Providers",
+      "platform": "android",
+      "types": [
+        "static",
+        "config",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0355.md",
+      "detector_rule_ids": [
+        "android_fileprovider_any_path"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0357",
+      "title": "References to Oversharing of File-Based Content Providers",
+      "platform": "android",
+      "types": [
+        "static",
+        "config",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0159"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0357.md",
+      "detector_rule_ids": [
+        "android_fileprovider_any_path"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0364",
+      "title": "Exported And Unprotected Activities That Expose Sensitive Functionality",
+      "platform": "android",
+      "types": [
+        "static",
+        "config",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0160"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0364.md",
+      "detector_rule_ids": [
+        "android_fileprovider_any_path"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0365",
+      "title": "Exported And Unprotected Services That Expose Sensitive Functionality",
+      "platform": "android",
+      "types": [
+        "static",
+        "config",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0161"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0365.md",
+      "detector_rule_ids": [
+        "android_fileprovider_any_path"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0366",
+      "title": "Exported And Unprotected Broadcast Receivers That Expose Sensitive Functionality",
+      "platform": "android",
+      "types": [
+        "static",
+        "config",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0018"
+      ],
+      "masvs": [
+        "MASVS-AUTH-1",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0162"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0366.md",
+      "detector_rule_ids": [
+        "android_fileprovider_any_path"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0381",
+      "title": "References to Insecure PendingIntent Creation",
+      "platform": "android",
+      "types": [
+        "static"
+      ],
+      "maswe": [
+        "MASWE-0032"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0381.md",
+      "detector_rule_ids": [
+        "android_pending_intent_implicit",
+        "android_pending_intent_mutable"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0393",
+      "title": "Use of Unverified App Links",
+      "platform": "android",
+      "types": [
+        "static",
+        "config"
+      ],
+      "maswe": [
+        "MASWE-0029"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0172"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0393.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0394",
+      "title": "Missing Input Validation in Custom URL Scheme Handlers",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0029"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-PLATFORM-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PLATFORM/MASTG-TEST-0394.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0254",
+      "title": "Dangerous App Permissions",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0066"
+      ],
+      "masvs": [
+        "MASVS-PRIVACY-1"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "P"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0126"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0254.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0318",
+      "title": "References to SDK APIs Known to Handle Sensitive User Data",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0073"
+      ],
+      "masvs": [
+        "MASVS-PRIVACY-1",
+        "MASVS-PRIVACY-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "P"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-PRIVACY/MASTG-TEST-0318.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0224",
+      "title": "Usage of Insecure APK Signature Version",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0056"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0116",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0224.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0225",
+      "title": "Usage of Insecure APK Signature Key Size",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0056"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0116"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0225.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0226",
+      "title": "Debuggable Flag Enabled in the AndroidManifest",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0063"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-2",
+        "MASVS-RESILIENCE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0226.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0227",
+      "title": "Debugging Enabled for WebViews",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0063"
+      ],
+      "masvs": [
+        "MASVS-PLATFORM-2",
+        "MASVS-RESILIENCE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0227.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0247",
+      "title": "References to APIs for Detecting Secure Screen Lock",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0017"
+      ],
+      "masvs": [
+        "MASVS-CRYPTO-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0247.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0265",
+      "title": "References to StrictMode APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0061"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0265.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0288",
+      "title": "Debugging Symbols in Native Binaries",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0061"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0140"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0288.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0324",
+      "title": "References to Root Detection Mechanisms",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0051"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-1",
+        "MASVS-RESILIENCE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0324.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0338",
+      "title": "References to Storage Integrity Check APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0057"
+      ],
+      "masvs": [
+        "MASVS-CODE-4",
+        "MASVS-RESILIENCE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0338.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0352",
+      "title": "References to Debugging Detection APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0064"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-4"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0018",
+        "MASTG-TECH-0157"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0352.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0368",
+      "title": "Insufficient Obfuscation of Security-Relevant Java/Kotlin Code",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0059"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0368.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0369",
+      "title": "Insufficient Obfuscation of Security-Relevant Native Code",
+      "platform": "android",
+      "types": [
+        "static",
+        "package",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0059"
+      ],
+      "masvs": [
+        "MASVS-RESILIENCE-3"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "R"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0157"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-RESILIENCE/MASTG-TEST-0369.md",
+      "detector_rule_ids": []
+    },
+    {
+      "id": "MASTG-TEST-0202",
+      "title": "References to APIs and Permissions for Accessing External Storage",
+      "platform": "android",
+      "types": [
+        "static",
+        "code",
+        "manual"
+      ],
+      "maswe": [
+        "MASWE-0002"
+      ],
+      "masvs": [
+        "MASVS-STORAGE-1",
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0126"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0202.md",
+      "detector_rule_ids": [
+        "android_external_storage_write",
+        "android_log_debug"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0231",
+      "title": "References to Logging APIs",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0005"
+      ],
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0013",
+        "MASTG-TECH-0014"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0231.md",
+      "detector_rule_ids": [
+        "android_external_storage_write",
+        "android_log_debug"
+      ]
+    },
+    {
+      "id": "MASTG-TEST-0262",
+      "title": "References to Backup Configurations Not Excluding Sensitive Data",
+      "platform": "android",
+      "types": [
+        "static",
+        "code"
+      ],
+      "maswe": [
+        "MASWE-0006"
+      ],
+      "masvs": [
+        "MASVS-STORAGE-2"
+      ],
+      "profiles_from_maswe": [
+        "EUDIW",
+        "L1",
+        "L2"
+      ],
+      "official_techniques_in_steps": [
+        "MASTG-TECH-0007",
+        "MASTG-TECH-0117",
+        "MASTG-TECH-0150"
+      ],
+      "source_url": "https://github.com/OWASP/owasp-mastg/blob/2eb0f7097e5fc702df2f043fb34079fa42956548/tests-beta/android/MASVS-STORAGE/MASTG-TEST-0262.md",
+      "detector_rule_ids": [
+        "android_debuggable_backup_true"
+      ]
+    }
+  ]
+}

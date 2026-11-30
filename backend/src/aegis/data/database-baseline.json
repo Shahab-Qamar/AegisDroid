@@ -1,0 +1,197 @@
+{
+  "ai_action_cache": {
+    "cache_key": "TEXT",
+    "response": "TEXT",
+    "created_at": "TEXT"
+  },
+  "ai_conversations": {
+    "chat_id": "TEXT",
+    "scan_id": "TEXT",
+    "title": "TEXT",
+    "provider": "TEXT",
+    "model": "TEXT",
+    "created_at": "TEXT",
+    "updated_at": "TEXT"
+  },
+  "ai_enrichment_cache": {
+    "cache_key": "TEXT",
+    "enrichment": "TEXT",
+    "created_at": "TEXT"
+  },
+  "ai_messages": {
+    "id": "INTEGER",
+    "chat_id": "TEXT",
+    "role": "TEXT",
+    "content": "TEXT",
+    "meta": "TEXT",
+    "created_at": "TEXT"
+  },
+  "api_keys": {
+    "id": "INTEGER",
+    "key_hash": "TEXT",
+    "key_prefix": "TEXT",
+    "username": "TEXT",
+    "label": "TEXT",
+    "role": "TEXT",
+    "created_at": "TEXT",
+    "last_used": "TEXT",
+    "expires_at": "TEXT",
+    "active": "INTEGER"
+  },
+  "audit_log": {
+    "id": "INTEGER",
+    "event": "TEXT",
+    "actor": "TEXT",
+    "scan_id": "TEXT",
+    "detail": "TEXT",
+    "ip": "TEXT",
+    "created_at": "TEXT"
+  },
+  "custom_rules": {
+    "id": "INTEGER",
+    "rule_id": "TEXT",
+    "platform": "TEXT",
+    "title": "TEXT",
+    "pattern": "TEXT",
+    "severity": "TEXT",
+    "category": "TEXT",
+    "cwe": "TEXT",
+    "masvs": "TEXT",
+    "owasp": "TEXT",
+    "description": "TEXT",
+    "recommendation": "TEXT",
+    "enabled": "INTEGER",
+    "created_by": "TEXT",
+    "created_at": "TEXT"
+  },
+  "finding_comments": {
+    "id": "INTEGER",
+    "app_id": "TEXT",
+    "finding_key": "TEXT",
+    "author": "TEXT",
+    "body": "TEXT",
+    "created_at": "TEXT"
+  },
+  "finding_meta": {
+    "app_id": "TEXT",
+    "finding_key": "TEXT",
+    "state": "TEXT",
+    "priority": "TEXT",
+    "assignee": "TEXT",
+    "updated_by": "TEXT",
+    "updated_at": "TEXT"
+  },
+  "findings": {
+    "id": "INTEGER",
+    "scan_id": "TEXT",
+    "title": "TEXT",
+    "severity": "TEXT",
+    "category": "TEXT",
+    "rule_id": "TEXT",
+    "source": "TEXT",
+    "cwe": "TEXT",
+    "masvs": "TEXT",
+    "owasp": "TEXT",
+    "file_path": "TEXT",
+    "line_number": "INTEGER",
+    "snippet": "TEXT",
+    "confidence": "INTEGER",
+    "exploitability": "INTEGER",
+    "validation_status": "TEXT",
+    "description": "TEXT",
+    "recommendation": "TEXT",
+    "cve": "TEXT",
+    "cvss": "REAL",
+    "kev": "INTEGER"
+  },
+  "scans": {
+    "scan_id": "TEXT",
+    "app_name": "TEXT",
+    "package": "TEXT",
+    "filename": "TEXT",
+    "platform": "TEXT",
+    "score": "INTEGER",
+    "grade": "TEXT",
+    "risk": "TEXT",
+    "version": "TEXT",
+    "size_mb": "REAL",
+    "sha256": "TEXT",
+    "framework": "TEXT",
+    "scan_time": "TEXT",
+    "created_at": "TEXT",
+    "s_critical": "INTEGER",
+    "s_high": "INTEGER",
+    "s_medium": "INTEGER",
+    "s_low": "INTEGER",
+    "s_info": "INTEGER",
+    "secrets_count": "INTEGER",
+    "trackers_count": "INTEGER",
+    "results_json": "TEXT",
+    "status": "TEXT",
+    "completed_at": "TEXT",
+    "trust_score": "INTEGER",
+    "findings_count": "INTEGER",
+    "result_path": "TEXT",
+    "icon_data": "TEXT",
+    "share_mode": "TEXT",
+    "owner": "TEXT"
+  },
+  "scan_notes": {
+    "id": "INTEGER",
+    "scan_id": "TEXT",
+    "note": "TEXT",
+    "author": "TEXT",
+    "created_at": "TEXT",
+    "updated_at": "TEXT"
+  },
+  "scan_policy": {
+    "id": "INTEGER",
+    "policy": "TEXT"
+  },
+  "suppressions": {
+    "id": "INTEGER",
+    "app_id": "TEXT",
+    "rule_id": "TEXT",
+    "file_pattern": "TEXT",
+    "reason": "TEXT",
+    "created_by": "TEXT",
+    "created_at": "TEXT",
+    "active": "INTEGER"
+  },
+  "triage": {
+    "id": "INTEGER",
+    "scan_id": "TEXT",
+    "finding_key": "TEXT",
+    "state": "TEXT",
+    "note": "TEXT",
+    "triaged_by": "TEXT",
+    "updated_at": "TEXT"
+  },
+  "users": {
+    "id": "INTEGER",
+    "username": "TEXT",
+    "email": "TEXT",
+    "password_hash": "TEXT",
+    "role": "TEXT",
+    "active": "INTEGER",
+    "created_at": "TEXT",
+    "last_login": "TEXT"
+  },
+  "webhooks": {
+    "id": "INTEGER",
+    "label": "TEXT",
+    "url": "TEXT",
+    "type": "TEXT",
+    "events": "TEXT",
+    "secret": "TEXT",
+    "active": "INTEGER",
+    "created_at": "TEXT",
+    "last_fired": "TEXT",
+    "last_status": "TEXT"
+  },
+  "cve_cache": {
+    "key": "TEXT",
+    "response": "TEXT",
+    "fetched_at": "INTEGER"
+  }
+}
