@@ -1,0 +1,54 @@
+.scan-monitor { width: 100%; container-type: inline-size; color: #183039; text-align: left; }
+.monitor-title, .monitor-id, .scan-copy { display: flex; align-items: center; gap: 10px; }
+.monitor-title { font-size: 18px; letter-spacing: -.4px; }
+.monitor-title img { width: 28px; animation: scan-breathe 2s ease-in-out infinite alternate; }
+.monitor-title b { margin-left: auto; font-size: 24px; color: #08776b; }
+.monitor-track { margin: 12px 0 8px; height: 8px; border-radius: 8px; background: #e4eeec; overflow: hidden; }
+.monitor-track div { height: 100%; border-radius: inherit; background: linear-gradient(90deg,#08776b,#19b69b); transition: width .45s ease; }
+.monitor-note, .monitor-id { color: #526871; font-size: 13px; }
+.monitor-badge { font-size: 12px; }
+.monitor-steps { list-style: none; margin: 26px 0; padding: 0; display: grid; grid-template-columns: repeat(6,1fr); }
+.monitor-steps li { position: relative; text-align: center; color: #60747b; font-size: 12px; font-weight: 500; }
+.monitor-steps li:not(:last-child)::after { content: ""; position: absolute; height: 2px; background: #dce7e6; width: calc(100% - 26px); left: calc(50% + 13px); top: 9px; }
+.monitor-steps li.passed::after { background: #28ab94; }
+.monitor-steps span { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #cfddda; display: grid; place-items: center; margin: 0 auto 7px; }
+.monitor-steps :is(.passed,.current) { color: #056e61; font-weight: 650; }
+.monitor-steps .passed span, .monitor-steps .current span { background: #08796e; border-color: #08796e; color: white; }
+.monitor-steps .passed svg, .scan-monitor details[open] .scan-activity__row { animation: scan-enter .25s ease-out; }
+.monitor-steps .current span { box-shadow: inset 0 0 0 4px white; animation: scan-ring 1.6s infinite; }
+.scan-monitor .scan-activity { padding: 18px 0 0; margin: 0; border: 0; border-top: 1px solid #dce7e6; border-radius: 0; color: inherit; font-size: 13px; }
+.scan-monitor .scan-activity__head { color: #42615f; }
+.scan-monitor .scan-activity__head strong { color: #183039; font-size: 15px; }
+.scan-monitor .scan-activity__row { padding: 7px 0; margin: 0; overflow-wrap: anywhere; }
+.scan-monitor .scan-activity__row strong { font-weight: 550; }
+.monitor-state { margin-left: auto; font-size: 12px; }
+.monitor-state[data-state=running] { color: #067565; }
+.monitor-state[data-state=running]::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; background: #08a687; border-radius: 50%; animation: scan-breathe 1s infinite alternate; }
+.monitor-state + span { min-width: 48px; text-align: right; }
+.scan-monitor .scan-activity__muted { font-size: 12px; color: #526871; }
+.scan-activity__muted strong { color: #905900; }
+.scan-monitor details summary { color: #087568; font-weight: 600; }
+.scan-monitor summary::before { content: "▸"; }
+.scan-monitor details[open] summary::before { content: "▾"; }
+.monitor-id { margin-top: 12px; }
+.ad-home .scan-copy, .monitor-id .scan-copy { background: transparent; border: none; font-family: monospace; cursor: pointer; color: #076e64; min-width: 0; }
+.scan-copy span { user-select: text; overflow-wrap: anywhere; }
+.scan-overview .scan-copy span::before { display: none; }
+.scan-overview strong { color: #415f66; font-size: 13px; font-weight: 550; text-align: right; }
+.scan-overview div { min-height: 43px; }
+@media (min-width: 761px) {
+  .ad-review:has(.scan-monitor) { grid-row: 1 / span 2; grid-column: 1; }
+  .scan-overview { grid-column: 2; grid-row: 2; }
+}
+@container (max-width: 480px) {
+  .monitor-title { font-size: 15px; }
+  .monitor-title b { font-size: 19px; }
+  .monitor-steps { grid-template-columns: repeat(3,1fr); row-gap: 14px; }
+  .monitor-steps li:nth-child(3)::after { display: none; }
+}
+@keyframes scan-ring { from { outline: 0 solid #1ca38b55; } to { outline: 7px solid transparent; } }
+@keyframes scan-enter { from { opacity: 0; transform: translateY(3px); } }
+@keyframes scan-breathe { to { opacity: .6; } }
+@media (prefers-reduced-motion: reduce) {
+  .scan-monitor *, .scan-monitor *::before { animation: none !important; transition: none !important; }
+}
