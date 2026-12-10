@@ -1,0 +1,63 @@
+.attack-graph-selector { display: grid; gap: 8px; margin: 20px 0 14px; }
+.attack-graph-selector select { width: 100%; }
+.attack-graph-status { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.attack-graph-summary { margin-top: 12px !important; }
+.attack-graph-view { margin-top: 20px; overflow: hidden; }
+.attack-graph-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--ws-line); }
+.attack-graph-controls strong { display: block; font-size: 14px; }
+.attack-graph-controls .ws-muted { display: block; font-size: 12px; margin-top: 4px; }
+.attack-graph-zoom { display: flex; align-items: center; gap: 8px; }
+.attack-graph-zoom output { min-width: 42px; text-align: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.attack-graph-scroll { overflow: auto; max-height: 620px; min-height: 180px; background: var(--ws-bg-soft); }
+.attack-graph-scaled { position: relative; margin-inline: auto; overflow: hidden; }
+.attack-graph-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 18px; border-top: 1px solid var(--ws-line); color: var(--ws-ink-2); font-size: 11px; }
+.attack-graph-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--ws-line); }
+.attack-graph-table-scroll { overflow-x: auto; }
+.attack-graph-table { border-collapse: collapse; width: 100%; font-size: 13px; text-align: left; }
+.attack-graph-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ws-ink-2); }
+.attack-graph-table :is(th,td) { padding: 12px 10px; border-bottom: 1px solid var(--ws-line); vertical-align: top; }
+.attack-graph-table tr:last-child td { border-bottom: 0; }
+.attack-graph-table tr.is-selected { background: var(--ws-accent-soft); }
+.attack-graph-finding { color: var(--ws-accent); font-weight: 600; text-align: left; padding: 0; cursor: pointer; min-width: 160px; line-height: 1.6; overflow-wrap: anywhere; }
+.attack-graph-finding:hover { text-decoration: underline; }
+.attack-graph-source { margin: 8px 0; }
+.attack-graph-source .ws-btn { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+@media(max-width:600px) { .attack-graph-controls { padding: 12px; } .attack-graph-detail { padding: 14px; } }
+.attack-graph-canvas { position: absolute; left: 0; top: 0; transform-origin: top left; }
+.attack-graph-canvas svg { position: absolute; inset: 0; color: #8293aa; }
+.attack-graph-edge path { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.attack-graph-edge text { fill: currentColor; font-size: 11px; paint-order: stroke; stroke: var(--ws-bg); stroke-width: 3px; }
+.attack-graph-view .is-path { color: #285d9a; }
+.attack-graph-view :is(.attack-graph-edge, .attack-graph-legend span).is-supporting { color: #855619; }
+.attack-graph-view :is(.attack-graph-edge, .attack-graph-legend span).is-mitigation { color: #08756a; }
+.attack-graph-edge.is-supporting path { stroke-dasharray: 6 4; }
+.attack-graph-edge.is-mitigation path { stroke-dasharray: 2 4; stroke-width: 2; }
+.attack-graph-legend span::before { content: ""; display: inline-block; width: 28px; border-top: 2px solid; vertical-align: middle; margin-right: 8px; }
+.attack-graph-legend .is-supporting::before { border-top-style: dashed; }
+.attack-graph-legend .is-mitigation::before { border-top-style: dotted; }
+.attack-graph-node.is-mitigation { border-color: #65a99c; background: #f1faf7; }
+.attack-graph-node { position: absolute; width: 250px; height: 132px; padding: 16px; text-align: left; border: 1px solid var(--ws-line-strong); border-radius: 10px; background: var(--ws-surface); color: var(--ws-ink); cursor: pointer; overflow: auto; }
+.attack-graph-node span { display: block; color: var(--ws-ink-2); font-size: 11px; margin-bottom: 7px; }
+.attack-graph-node strong { font-size: 15px; line-height: 1.4; color: var(--ws-ink); overflow-wrap: anywhere; }
+.attack-graph-node:hover, .attack-graph-node.is-selected { border-color: var(--ws-accent); box-shadow: 0 0 0 2px #087e7820; }
+.attack-graph-node:focus-visible, .attack-graph-scroll:focus-visible { outline: 2px solid #80c7f3; outline-offset: 3px; }
+.attack-graph-detail { padding: 18px; margin-top: 16px; overflow-wrap: anywhere; }
+.attack-graph-detail h2 { font-size: 16px; margin-bottom: 10px; }
+.attack-graph-detail li { margin: 10px 0; }
+
+.attack-graph-node.is-supporting { border: 1px dashed #ba915b; background: #fffbf4; }
+.attack-graph-node[data-type="EntryPoint"] { border-top: 3px solid #087e78; }
+.attack-graph-node[data-type="Goal"] { border-top: 3px solid #8876a9; }
+.attack-graph-scroll { background-image: radial-gradient(var(--ws-line) 1px, transparent 1px); background-size: 20px 20px; }
+.attack-graph-node[data-type="Finding"]:not(.is-supporting) { border-top: 3px solid #4276ad; }
+.attack-graph-node.is-selected { background: var(--ws-accent-soft); border-color: var(--ws-accent); }
+.attack-graph-status .ws-tag { padding: 5px 10px; background: var(--ws-accent-soft); border-radius: 6px; font-size: 12px; }
+.attack-graph-node span { display: block; font-size: 11px; letter-spacing: .05em; font-weight: 600; text-transform: uppercase; margin-bottom: 6px; }
+.attack-graph-detail summary { cursor: pointer; font-weight: 600; }
+.attack-graph-links { padding: 0; }
+.attack-graph-links li { display: grid; grid-template-columns: 1fr 100px 1fr; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px solid var(--ws-line); font-size: 13px; }
+.attack-graph-links b { color: var(--ws-accent); text-align: center; }
+@media(max-width:600px) {
+  .attack-graph-links li { grid-template-columns: 1fr; gap: 4px; }
+  .attack-graph-links b { text-align: left; }
+}

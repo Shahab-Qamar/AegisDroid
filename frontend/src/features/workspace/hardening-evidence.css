@@ -1,0 +1,23 @@
+.ws-section.protection-card { background: white; border: 1px solid #dce7e6; border-radius: 14px; padding: clamp(14px, 2vw, 24px); color: #183039; overflow-wrap: anywhere; container-type: inline-size; }
+.protection-title { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: #08776b; }
+.protection-card .protection-title h2 { margin: 0; font-size: 17px; text-transform: none; letter-spacing: -.3px; color: #183039; }
+.protection-title span { margin-left: auto; font-size: 12px; font-weight: 600; text-transform: capitalize; border-radius: 16px; padding: 4px 12px; background: #eef2f4; color: #465d66; }
+.protection-title [data-status=completed] { color: #086454; background: #e5f6f0; }
+.protection-title [data-status=partial] { color: #805109; background: #fff3d9; }
+.protection-title [data-status=error] { color: #9e3930; background: #ffefed; }
+.protection-card dl { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); background: #f3f8f7; border-radius: 10px; gap: 14px; padding: 16px; margin: 18px 0; }
+.protection-card dt, .protection-card thead { color: #536a73; font-size: 12px; }
+.protection-card dd { margin: 3px 0 0; font-size: 19px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.protection-card table { width: 100%; font-size: 13px; border-collapse: collapse; }
+.protection-card :is(th,td) { text-align: left; padding: 10px 4px; border-bottom: 1px solid #e2ece9; }
+.protection-card th { font-weight: 600; }
+.protection-card tr > :last-child { text-align: right; }
+.protection-card .protection-note { padding-block: 12px; margin: 0; }
+.protection-card p { font-size: 13px; line-height: 1.6; color: #4b626c; margin: 12px 0; }
+.protection-card details { border-top: 1px solid #e2ece9; }
+.protection-card summary { color: #087368; cursor: pointer; font-size: 13px; font-weight: 600; padding: 13px 0; }
+.protection-card .ws-mono { white-space: pre-wrap; overflow-wrap: anywhere; }
+@container (max-width: 580px) {
+  .protection-card dl { grid-template-columns: 1fr 1fr; }
+  .protection-card table { font-size: 12px; }
+}
