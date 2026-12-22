@@ -1,4 +1,3 @@
-```markdown
 # Aegis Droid
 
 An Android application security assessment platform developed as a Final Year Project. It lets you upload an APK, run automated security analysis, review findings with supporting evidence, and generate structured reports through a web workspace.
@@ -63,7 +62,5 @@ tools/          Local analysis tools directory (binaries excluded from Git)
 
 * Muhammad Shahab Qamar
 * Asim Khurshid
-
-```
 
 ```
