@@ -343,3 +343,101 @@ def decode_token(token: str) -> dict | None:
         return None
 
 
+# ── API keys ──────────────────────────────────────────────────────────────────
+def create_api_key(username: str, label: str = "", role: str = "analyst") -> str:
+    """Generate a new API key. Returns the plain key (shown once)."""
+    raw    = f"ck_{secrets.token_urlsafe(32)}"
+    prefix = raw[:12]
+    hashed = hash_password(raw)
+    with _conn() as conn:
+        conn.execute(
+            "INSERT INTO api_keys (key_hash, key_prefix, username, label, role) VALUES (?,?,?,?,?)",
+            (hashed, prefix, username, label, role),
+        )
+    return raw
+
+
+def verify_api_key(raw: str) -> dict | None:
+    """Verify an API key. Returns {username, role} or None."""
+    try:
+        with _conn() as conn:
+            # Keys all start with 'ck_' — use prefix index hint
+            prefix = raw[:12]
+            rows = conn.execute(
+                "SELECT k.key_hash, k.username, k.role, u.role AS current_role, k.expires_at "
+                "FROM api_keys k JOIN users u ON u.username=k.username "
+                "WHERE k.key_prefix = ? AND k.active = 1 AND u.active = 1",
+                (prefix,)
+            ).fetchall()
+        for row in rows:
+            if row["role"] not in VALID_ROLES or row["current_role"] not in VALID_ROLES:
+                continue
+            if row["expires_at"]:
+                expires = datetime.fromisoformat(row["expires_at"].replace("Z", "+00:00"))
+                if expires.tzinfo is None:
+                    expires = expires.replace(tzinfo=timezone.utc)
+                if expires <= datetime.now(timezone.utc):
+                    continue
+            if verify_password(raw, row["key_hash"]):
+                # Update last_used
+                with _conn() as conn:
+                    conn.execute(
+                        "UPDATE api_keys SET last_used = datetime('now') WHERE key_prefix = ?",
+                        (prefix,)
+                    )
+                return {"username": row["username"], "role": min((row["role"], row["current_role"]), key=role_rank)}
+    except Exception:
+        pass
+    return None
+
+
+def list_api_keys(username: str) -> list:
+    try:
+        with _conn() as conn:
+            rows = conn.execute(
+                "SELECT id, key_prefix, label, role, created_at, last_used, active FROM api_keys WHERE username = ? ORDER BY id",
+                (username,)
+            ).fetchall()
+            return [dict(r) for r in rows]
+    except Exception:
+        return []
+
+
+def revoke_api_key(key_id: int, username: str):
+    """Revoke a key — only owner or admin can do this."""
+    with _conn() as conn:
+        conn.execute(
+            "UPDATE api_keys SET active = 0 WHERE id = ? AND username = ?",
+            (key_id, username)
+        )
+
+
+# ── FastAPI dependency helpers ────────────────────────────────────────────────
+def get_current_user_from_token(authorization: str | None) -> dict | None:
+    """
+    Extract user from Authorization header.
+    Accepts: 'Bearer <jwt>' or 'Bearer <api_key>'
+    Returns {username, role} or None.
+    """
+    if not authorization:
+        return None
+    parts = authorization.split()
+    if len(parts) != 2 or parts[0].lower() != "bearer":
+        return None
+    token = parts[1]
+
+    # Try JWT first
+    payload = decode_token(token)
+    if payload:
+        if payload.get("type") != "access":
+            return None
+        user = get_user(payload.get("sub"))
+        if not user or not user.get("active") or user.get("role") not in VALID_ROLES:
+            return None
+        return {"username": user["username"], "role": user["role"]}
+
+    # Try API key
+    if token.startswith("ck_"):
+        return verify_api_key(token)
+
+    return None
