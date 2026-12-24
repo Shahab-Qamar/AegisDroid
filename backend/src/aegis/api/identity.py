@@ -76,3 +76,72 @@ async def api_change_password(request: Request, user: dict = Depends(_require_au
     return {"message": "Password updated"}
 
 
+@router.get("/api/users")
+async def api_list_users(_admin: dict = Depends(_require_admin)):
+    if not AUTH_AVAILABLE:
+        _auth_unavailable()
+    return list_users()
+
+
+@router.post("/api/users")
+async def api_create_user(request: Request, _admin: dict = Depends(_require_admin)):
+    if not AUTH_AVAILABLE:
+        _auth_unavailable()
+    body = await request.json()
+    try:
+        user = create_user(
+            username=body.get("username", ""),
+            password=body.get("password", ""),
+            role=body.get("role", "analyst"),
+            email=body.get("email", ""),
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    _audit("user.created", actor=_admin.get("username",""),
+           detail={"new_user": user.get("username",""), "role": user.get("role","")})
+    return user
+
+
+@router.patch("/api/users/{username}/active")
+async def api_set_user_active(username: str, request: Request, _admin: dict = Depends(_require_admin)):
+    if not AUTH_AVAILABLE:
+        _auth_unavailable()
+    body = await request.json()
+    active = bool(body.get("active", True))
+    set_user_active(username, active)
+    _audit("user.activated", actor=_admin.get("username",""),
+           detail={"target": username, "active": active})
+    return {"username": username, "active": active}
+
+
+@router.post("/api/auth/api-keys")
+async def api_create_key(request: Request, user: dict = Depends(_require_auth)):
+    if not AUTH_AVAILABLE:
+        _auth_unavailable()
+    body = await request.json()
+    label = body.get("label", "")
+    role = body.get("role", user.get("role", "analyst"))
+    # Analysts can only create analyst-role keys
+    if user.get("role") != "admin":
+        role = "readonly" if user.get("role") == "readonly" else "analyst"
+    raw = create_api_key(user["username"], label=label, role=role)
+    _audit("auth.key_created", actor=user["username"],
+           detail={"label": label, "role": role, "prefix": raw[:8]})
+    return {"key": raw, "label": label, "note": "Store this key — it will not be shown again"}
+
+
+@router.get("/api/auth/api-keys")
+async def api_list_keys(user: dict = Depends(_require_auth)):
+    if not AUTH_AVAILABLE:
+        _auth_unavailable()
+    return list_api_keys(user["username"])
+
+
+@router.delete("/api/auth/api-keys/{key_id}")
+async def api_revoke_key(key_id: int, user: dict = Depends(_require_auth)):
+    if not AUTH_AVAILABLE:
+        _auth_unavailable()
+    revoke_api_key(key_id, user["username"])
+    _audit("auth.key_revoked", actor=user["username"], detail={"key_id": key_id})
+    return {"message": "Key revoked"}
+
