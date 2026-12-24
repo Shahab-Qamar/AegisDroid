@@ -1,0 +1,99 @@
+"""Administration HTTP routes; analysis engines remain independent of HTTP."""
+from fastapi import APIRouter
+from .context import (
+    Depends,
+    HTTPException,
+    JSONResponse,
+    Query,
+    Request,
+    _audit,
+    _require_admin,
+    _require_auth,
+    check_policy,
+    create_rule,
+    create_webhook,
+    delete_rule,
+    delete_webhook,
+    get_audit_log,
+    get_policy,
+    get_rule,
+    list_rules,
+    list_webhooks,
+    set_policy,
+    update_rule,
+    update_webhook,
+)
+
+router = APIRouter()
+
+@router.get("/api/webhooks")
+async def api_list_webhooks(_admin: dict = Depends(_require_admin)):
+    return list_webhooks()
+
+
+@router.post("/api/webhooks")
+async def api_create_webhook(request: Request, _admin: dict = Depends(_require_admin)):
+    body = await request.json()
+    try:
+        wh = create_webhook(
+            label=body.get("label", ""),
+            url=body.get("url", ""),
+            type_=body.get("type", "generic"),
+            events=body.get("events", ["scan.completed"]),
+            secret=body.get("secret", ""),
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return wh
+
+
+@router.patch("/api/webhooks/{wid}")
+async def api_update_webhook(wid: int, request: Request, _admin: dict = Depends(_require_admin)):
+    body = await request.json()
+    try:
+        wh = update_webhook(wid, **body)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    if wh is None:
+        raise HTTPException(status_code=404, detail="Webhook not found")
+    return wh
+
+
+@router.delete("/api/webhooks/{wid}")
+async def api_delete_webhook(wid: int, _admin: dict = Depends(_require_admin)):
+    delete_webhook(wid)
+    return {"message": "Webhook deleted"}
+
+
+@router.post("/api/webhooks/{wid}/test")
+async def api_test_webhook(wid: int, _admin: dict = Depends(_require_admin)):
+    """Send a test payload to a webhook."""
+    wh_list = list_webhooks()
+    wh = next((w for w in wh_list if w["id"] == wid), None)
+    if wh is None:
+        raise HTTPException(status_code=404, detail="Webhook not found")
+    # Fetch full row including secret (list_webhooks strips it)
+    from aegis.integrations.webhooks import _conn as _wh_conn; from aegis.integrations.webhooks import _deliver
+    with _wh_conn() as _c:
+        _row = _c.execute("SELECT * FROM webhooks WHERE id = ?", (wid,)).fetchone()
+    if not _row:
+        raise HTTPException(status_code=404, detail="Webhook not found")
+    wh_full = dict(_row)
+
+    test_summary = {
+        "scan_id":   "test-00000000",
+        "app_name":  "TestApp",
+        "platform":  "android",
+        "status":    "completed",
+        "score":     72,
+        "grade":     "C",
+        "findings_by_severity": {"critical": 0, "high": 2, "medium": 5, "low": 3},
+        "report_url": "",
+    }
+    try:
+        _deliver(wh_full, "scan.completed", test_summary)
+        return {"message": "Test payload delivered successfully"}
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Delivery failed: {str(e)}")
+
+
