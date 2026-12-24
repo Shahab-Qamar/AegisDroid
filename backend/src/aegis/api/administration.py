@@ -97,3 +97,98 @@ async def api_test_webhook(wid: int, _admin: dict = Depends(_require_admin)):
         raise HTTPException(status_code=502, detail=f"Delivery failed: {str(e)}")
 
 
+@router.get("/api/audit")
+async def api_get_audit(
+    limit: int = Query(100, ge=1, le=500),
+    event: str = Query(""),
+    actor: str = Query(""),
+    _user: dict = Depends(_require_admin),
+):
+    """Return recent audit log entries (admin only)."""
+    entries = get_audit_log(limit=limit, event_filter=event, actor_filter=actor)
+    return JSONResponse(content={"entries": entries, "count": len(entries)})
+
+
+@router.get("/api/rules")
+async def api_list_rules(
+    platform: str = Query(""),
+    enabled_only: bool = Query(False),
+    _user: dict = Depends(_require_auth),
+):
+    """List custom SAST rules."""
+    return list_rules(platform=platform, enabled_only=enabled_only)
+
+
+@router.post("/api/rules")
+async def api_create_rule(request: Request, _user: dict = Depends(_require_admin)):
+    """Create a custom SAST rule (admin only)."""
+    body = await request.json()
+    try:
+        rule = create_rule(body, created_by=_user.get("username", ""))
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    _audit("rule.created", actor=_user.get("username", ""), detail={"rule_id": rule["rule_id"], "title": rule["title"]})
+    return rule
+
+
+@router.get("/api/rules/{rule_id}")
+async def api_get_rule(rule_id: str, _user: dict = Depends(_require_auth)):
+    """Get a single custom SAST rule."""
+    rule = get_rule(rule_id)
+    if not rule:
+        raise HTTPException(status_code=404, detail="Rule not found")
+    return rule
+
+
+@router.put("/api/rules/{rule_id}")
+async def api_update_rule(rule_id: str, request: Request, _user: dict = Depends(_require_admin)):
+    """Update a custom SAST rule (admin only)."""
+    body = await request.json()
+    try:
+        rule = update_rule(rule_id, body)
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    if not rule:
+        raise HTTPException(status_code=404, detail="Rule not found")
+    _audit("rule.updated", actor=_user.get("username", ""), detail={"rule_id": rule_id})
+    return rule
+
+
+@router.delete("/api/rules/{rule_id}")
+async def api_delete_rule(rule_id: str, _user: dict = Depends(_require_admin)):
+    """Delete a custom SAST rule (admin only)."""
+    if not delete_rule(rule_id):
+        raise HTTPException(status_code=404, detail="Rule not found")
+    _audit("rule.deleted", actor=_user.get("username", ""), detail={"rule_id": rule_id})
+    return {"deleted": True}
+
+
+@router.get("/api/policy")
+async def api_get_policy(_user: dict = Depends(_require_auth)):
+    """Return the current scan policy thresholds."""
+    return get_policy()
+
+
+@router.put("/api/policy")
+async def api_set_policy(request: Request, _user: dict = Depends(_require_admin)):
+    """Update scan policy thresholds (admin only)."""
+    body = await request.json()
+    updated = set_policy(body)
+    _audit("policy.updated", actor=_user.get("username",""), detail={"changes": body})
+    return updated
+
+
+@router.post("/api/policy/check")
+async def api_check_policy(request: Request, _user: dict = Depends(_require_auth)):
+    """
+    Evaluate scan results against the current policy.
+    Body: { results: {...}, overrides: { max_critical: 0, ... } }
+    Returns: { passed, verdict, score, reasons, policy, summary }
+    """
+    body      = await request.json()
+    results   = body.get("results") or body
+    overrides = body.get("overrides") or {}
+    verdict   = check_policy(results, overrides if overrides else None)
+    status    = 200 if verdict["passed"] else 422
+    return JSONResponse(content=verdict, status_code=status)
+
