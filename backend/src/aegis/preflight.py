@@ -1,14 +1,11 @@
 """Run with backend/.venv Python: preflight.py [--require-tools]. No scans."""
 import argparse
 import json
-import os
-import subprocess
 import sys
 import tempfile
 
 from aegis.artifacts.paths import runtime_paths
 from aegis.intake.tools import resolve_tool
-from aegis.static.code.sast.semgrep_adapter import resolve_semgrep
 
 
 def diagnose():
@@ -21,19 +18,6 @@ def diagnose():
         tools["androguard"] = {"available": callable(AnalyzeAPK), "version": androguard.__version__, "error": ""}
     except Exception as exc:
         tools["androguard"] = {"available": False, "error": str(exc)}
-    # Optional: an installed Python package alone does not prove its engine works.
-    try:
-        executable = resolve_semgrep()
-        if not executable:
-            raise FileNotFoundError("Semgrep is not installed in the backend environment or PATH")
-        env = dict(os.environ, SEMGREP_SEND_METRICS="off", SEMGREP_ENABLE_VERSION_CHECK="0")
-        env["PATH"] = os.path.dirname(executable) + os.pathsep + env.get("PATH", "")
-        proc = subprocess.run([executable, "--version"], capture_output=True,
-                              text=True, encoding="utf-8", errors="replace", timeout=30, env=env)
-        tools["semgrep"] = {"available": proc.returncode == 0, "optional": True,
-                            "version": proc.stdout.strip()[:200], "error": proc.stderr.strip()[:300] if proc.returncode else ""}
-    except (OSError, subprocess.SubprocessError) as exc:
-        tools["semgrep"] = {"available": False, "optional": True, "error": str(exc)}
     paths = {}
     for name, path in runtime_paths().items():
         try:
