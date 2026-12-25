@@ -63,3 +63,6 @@ internal/
 *.egg-info/
 
 .bootstrap/
+ 
+Git Tracker.md 
+Backend Change Log.md
